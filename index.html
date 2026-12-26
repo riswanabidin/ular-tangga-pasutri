@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎲 Ular Tangga Pasutri</title>
+  <meta name="description" content="Game ular tangga digital romantis untuk suami & istri, dimainkan bergantian di 1 HP lengkap dengan tantangan, timer, dan cadangan kode." />
+  <meta name="theme-color" content="#2A0F1F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ular Tangga Pasutri" />
+  <link rel="canonical" href="https://rzone.id/UlarTanggaPasutri/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://rzone.id/UlarTanggaPasutri/" />
+  <meta property="og:title" content="🎲 Ular Tangga Pasutri" />
+  <meta property="og:description" content="Game ular tangga digital untuk suami & istri di 1 HP, lengkap dengan kotak tantangan romantis dan timer hitung mundur." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23A3195B'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23E9C46A' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --magenta: #A3195B;
+      --magenta-dark: #7B1043;
+      --pink-light: #F6E9F1;
+      --bg-dark: #2A0F1F;
+      --bg-card: #3B162C;
+      --bg-card-2: #4A1C37;
+      --gold: #E9C46A;
+      --gold-dark: #B68B33;
+      --p1: #2F8CFF;
+      --p2: #FF4FA3;
+      --text: #FFF7FB;
+      --text-muted: #D8B9C9;
+      --border-soft: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #461734 0%, var(--bg-dark) 58%, #1D0915 100%);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 10px 10px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(1rem, 4.4vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-header {
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-header:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #C41F6D, var(--magenta));
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 12px rgba(163, 25, 91, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F2D384, var(--gold));
+      color: #3A1D06;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* BOARD */
+    .board-frame {
+      position: relative;
+      background: #4E1635;
+      border: 2.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 5px 5px 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .board-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      overflow: visible;
+    }
+
+    .board-grid {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(42, 15, 31, 0.5);
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .cell-magenta {
+      background: var(--magenta);
+      color: var(--pink-light);
+    }
+
+    .cell-pink {
+      background: var(--pink-light);
+      color: var(--magenta-dark);
+    }
+
+    .cell-num {
+      position: absolute;
+      top: 1.5px;
+      right: 2.5px;
+      font-size: clamp(7.5px, 2.15vw, 10.5px);
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.92;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .cell-special {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 6px;
+      line-height: 1.02;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .cell-start-title {
+      font-size: clamp(6.5px, 1.9vw, 9.5px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFE49E;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .cell-start-sub {
+      font-size: clamp(5.5px, 1.55vw, 8px);
+      font-weight: 600;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    .cell-winner {
+      font-size: clamp(6.2px, 1.75vw, 9px);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--magenta-dark);
+      background: linear-gradient(135deg, #F5DA8D, #E9C46A);
+      padding: 2px 3px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      margin-top: 6px;
+    }
+
+    .cell-heart {
+      position: absolute;
+      left: 2px;
+      bottom: 1.5px;
+      font-size: clamp(9px, 2.6vw, 13px);
+      line-height: 1;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+    }
+
+    .board-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    /* TOKENS LAYER */
+    .tokens-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .token {
+      position: absolute;
+      width: 6.8%;
+      height: 6.8%;
+      min-width: 21px;
+      min-height: 21px;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(8.5px, 2.3vw, 11px);
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      transform: translate(-50%, -50%);
+      transition: left 0.19s ease-in-out, top 0.19s ease-in-out, transform 0.2s ease;
+      will-change: left, top, transform;
+    }
+
+    .token.sliding {
+      transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1), top 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease;
+    }
+
+    .token.hop {
+      transform: translate(-50%, -72%) scale(1.16);
+    }
+
+    .token-p1 {
+      background: radial-gradient(circle at 32% 28%, #70B5FF, var(--p1) 62%, #1361C7 100%);
+      z-index: 12;
+    }
+
+    .token-p2 {
+      background: radial-gradient(circle at 32% 28%, #FF96C9, var(--p2) 62%, #C91E73 100%);
+      z-index: 13;
+    }
+
+    .token.active-turn {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .start-dock-label {
+      position: absolute;
+      left: 8px;
+      bottom: 5px;
+      font-size: 0.68rem;
+      color: #F2D7E5;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .start-dock-pill {
+      display: inline-block;
+      width: 56px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px dashed rgba(233, 196, 106, 0.55);
+    }
+
+    /* INFO & CONTROLS BELOW BOARD */
+    .message-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .storage-status {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .players-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .player-card {
+      background: var(--bg-card);
+      border: 2px solid transparent;
+      border-radius: 13px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .player-card.active {
+      border-color: #FFFFFF;
+      background: var(--bg-card-2);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+    }
+
+    .player-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .player-dot.p1 { background: var(--p1); }
+    .player-dot.p2 { background: var(--p2); }
+
+    .player-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #FFFFFF;
+    }
+
+    .player-pos {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .turn-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+
+    /* DICE BUTTON */
+    .dice-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #C72371 0%, var(--magenta) 55%, #7F1246 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 22px rgba(163, 25, 91, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .dice-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+    }
+
+    .dice-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .dice-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .dice-face {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #F2E3EC 100%);
+      border: 2px solid #E5C8D8;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 -2px 4px rgba(163, 25, 91, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 7px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .dice-face.shaking {
+      animation: diceShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+
+    @keyframes diceShake {
+      0%   { transform: rotate(0deg) scale(1); }
+      20%  { transform: rotate(-16deg) scale(1.08) translate(-2px, -2px); }
+      40%  { transform: rotate(15deg) scale(0.96) translate(2px, 1px); }
+      60%  { transform: rotate(-12deg) scale(1.08) translate(-1px, 2px); }
+      80%  { transform: rotate(10deg) scale(0.98) translate(2px, -1px); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .pip {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .pip.on {
+      background: var(--magenta-dark);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .dice-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .dice-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .dice-sub {
+      font-size: 0.78rem;
+      color: #FBE4F0;
+      opacity: 0.92;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 5, 13, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      background: #351327;
+      border: 1.5px solid rgba(233, 196, 106, 0.45);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      background: rgba(163, 25, 91, 0.3);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* CHALLENGE MODAL */
+    .challenge-card {
+      background: linear-gradient(145deg, rgba(163, 25, 91, 0.35), rgba(42, 15, 31, 0.6));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .challenge-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .challenge-text {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #FFFFFF;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* TIMER RING */
+    .timer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0 2px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 10;
+    }
+
+    .timer-progress {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke 0.2s ease;
+    }
+
+    .timer-progress.finished {
+      stroke: #FF6B8B;
+    }
+
+    .timer-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .timer-display {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-status {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-height: 1.1em;
+    }
+
+    .timer-status.done {
+      color: #FF85A2;
+      animation: pulseText 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseText {
+      from { transform: scale(1); }
+      to   { transform: scale(1.08); }
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .timer-controls .btn {
+      flex: 1;
+    }
+
+    .challenge-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* WINNER MODAL */
+    .winner-body {
+      text-align: center;
+      padding: 24px 18px 20px;
+    }
+
+    .winner-trophy {
+      font-size: 3.2rem;
+      margin-bottom: 6px;
+    }
+
+    .winner-heading {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .winner-sub {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* SETTINGS MODAL */
+    .settings-section {
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .name-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-inline {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.38;
+    }
+
+    textarea::placeholder, input::placeholder {
+      color: rgba(246, 233, 241, 0.45);
+      font-style: italic;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--magenta);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-desc {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .challenge-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .challenge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .challenge-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .challenge-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--pink-light);
+    }
+
+    .challenge-item-badge {
+      font-size: 0.72rem;
+    }
+
+    .backup-feedback {
+      font-size: 0.78rem;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: none;
+    }
+
+    .backup-feedback.show {
+      display: block;
+    }
+
+    .backup-feedback.ok {
+      background: rgba(46, 204, 113, 0.16);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      color: #B8F5D0;
+    }
+
+    .backup-feedback.err {
+      background: rgba(255, 82, 119, 0.18);
+      border: 1px solid rgba(255, 82, 119, 0.5);
+      color: #FFC0CE;
+    }
+
+    .manual-copy-box {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .manual-copy-box.show {
+      display: flex;
+    }
+
+    .restore-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (min-width: 520px) {
+      .app {
+        padding: 18px 16px 30px;
+        gap: 12px;
+      }
+      .challenge-tools {
+        flex-direction: row;
+      }
+      .challenge-tools .btn {
+        flex: 1;
+        font-size: 0.76rem;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">🎲 Ular Tangga Pasutri</h1>
+      <div class="header-actions">
+        <button id="btnNewGame" class="btn btn-header" type="button">Main Baru</button>
+        <button id="btnSettings" class="btn btn-header" type="button">⚙︎ Atur</button>
+      </div>
+    </header>
+
+    <section class="board-frame" aria-label="Papan Ular Tangga 10 kali 10">
+      <div class="board-stage" id="boardStage">
+        <div class="board-grid" id="boardGrid"></div>
+        <svg class="board-svg" id="boardSvg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+        <div class="tokens-layer" id="tokensLayer">
+          <div id="token0" class="token token-p1" aria-label="Bidak Pemain 1">1</div>
+          <div id="token1" class="token token-p2" aria-label="Bidak Pemain 2">2</div>
+        </div>
+      </div>
+      <div class="start-dock-label">
+        <span class="start-dock-pill" aria-hidden="true"></span>
+        <span>Area Start (posisi 0)</span>
+      </div>
+    </section>
+
+    <div id="messageBar" class="message-bar" role="status" aria-live="polite">
+      Selamat bermain! Tekan dadu untuk memulai.
+    </div>
+
+    <div class="storage-status">
+      💾 Tersimpan di HP ini. Simpan kode cadangan lewat menu Atur.
+    </div>
+
+    <section class="players-panel" aria-label="Status Pemain">
+      <div id="playerCard0" class="player-card active">
+        <div class="player-dot p1">1</div>
+        <div class="player-info">
+          <div id="playerName0" class="player-name">Suami</div>
+          <div id="playerPos0" class="player-pos">Belum mulai</div>
+          <span id="turnBadge0" class="turn-badge">Giliran</span>
+        </div>
+      </div>
+      <div id="playerCard1" class="player-card">
+        <div class="player-dot p2">2</div>
+        <div class="player-info">
+          <div id="playerName1" class="player-name">Istri</div>
+          <div id="playerPos1" class="player-pos">Belum mulai</div>
+          <span id="turnBadge1" class="turn-badge" style="visibility:hidden">Giliran</span>
+        </div>
+      </div>
+    </section>
+
+    <button id="btnDice" class="dice-btn" type="button" aria-label="Lempar Dadu">
+      <div id="diceFace" class="dice-face" aria-hidden="true">
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        <span class="pip"></span><span class="pip on"></span><span class="pip"></span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </div>
+      <div class="dice-text">
+        <span id="diceLabel" class="dice-label">Lempar Dadu</span>
+        <span id="diceSub" class="dice-sub">Giliran Suami</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- MODAL TANTANGAN -->
+  <div id="challengeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="challengeTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="challengeTitle" class="modal-title">Kotak 2 · Suami</h2>
+      </div>
+      <div class="modal-body">
+        <div class="challenge-card">
+          <div class="challenge-icon">❤️</div>
+          <p id="challengeText" class="challenge-text"></p>
+        </div>
+
+        <div id="timerSection" class="timer-section" style="display:none;">
+          <div class="timer-ring-wrap">
+            <svg class="timer-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="timer-track" cx="80" cy="80" r="68"></circle>
+              <circle id="timerProgress" class="timer-progress" cx="80" cy="80" r="68"></circle>
+            </svg>
+            <div class="timer-center">
+              <div id="timerDisplay" class="timer-display">0:30</div>
+              <div id="timerStatus" class="timer-status"></div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="btnTimerToggle" class="btn btn-gold" type="button">▶ Mulai</button>
+            <button id="btnTimerReset" class="btn btn-secondary" type="button">↺ Ulang</button>
+          </div>
+        </div>
+
+        <div class="challenge-actions">
+          <button id="btnChallengeDone" class="btn btn-primary" type="button">Selesai, lanjut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MENANG -->
+  <div id="winnerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="winnerHeading">
+    <div class="modal">
+      <div class="modal-body winner-body">
+        <div class="winner-trophy">🏆</div>
+        <h2 id="winnerHeading" class="winner-heading">🏆 Suami Menang!</h2>
+        <p id="winnerSub" class="winner-sub">Selamat! Tepat mencapai kotak 100.</p>
+        <button id="btnPlayAgain" class="btn btn-gold" type="button" style="width:100%;padding:12px;">Main Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ATUR -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">⚙︎ Atur Permainan</h2>
+      </div>
+      <div class="modal-body">
+        <!-- NAMA PEMAIN -->
+        <div class="settings-section">
+          <h3 class="section-title">👥 Nama Pemain</h3>
+          <div class="name-grid">
+            <div class="field">
+              <label for="inputName0"><span class="dot-inline" style="background:#2F8CFF;"></span>Pemain 1</label>
+              <input id="inputName0" type="text" maxlength="20" placeholder="Suami" />
+            </div>
+            <div class="field">
+              <label for="inputName1"><span class="dot-inline" style="background:#FF4FA3;"></span>Pemain 2</label>
+              <input id="inputName1" type="text" maxlength="20" placeholder="Istri" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ATURAN -->
+        <div class="settings-section">
+          <h3 class="section-title">📜 Aturan Main</h3>
+          <label class="checkbox-row">
+            <input id="chkExactHundred" type="checkbox" />
+            <span>
+              <strong>Harus pas di 100</strong>
+              <span class="checkbox-desc">Jika aktif, angka berlebih membuat bidak maju ke 100 lalu mundur sisanya. Jika mati, bidak diam di tempat.</span>
+            </span>
+          </label>
+          <label class="checkbox-row">
+            <input id="chkRollSixAgain" type="checkbox" />
+            <span>
+              <strong>Dadu 6 dapat lempar lagi</strong>
+              <span class="checkbox-desc">Jika aktif, pemain yang mendapat dadu 6 boleh melempar lagi setelah gilirannya selesai.</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- DAFTAR TANTANGAN -->
+        <div class="settings-section">
+          <h3 class="section-title">❤️ Daftar Kotak Tantangan</h3>
+          <div class="challenge-tools">
+            <button id="btnFillExamples" class="btn btn-secondary" type="button">✨ Isi kotak kosong dengan contoh</button>
+            <button id="btnResetDefaults" class="btn btn-ghost" type="button">↺ Kembalikan ke tantangan default</button>
+          </div>
+          <div id="challengeInputs" class="challenge-list"></div>
+        </div>
+
+        <!-- CADANGAN TANTANGAN -->
+        <div class="settings-section">
+          <h3 class="section-title">🔐 Cadangan Tantangan</h3>
+          <button id="btnCopyBackup" class="btn btn-gold" type="button">📋 Salin Cadangan</button>
+          <div id="copyFeedback" class="backup-feedback"></div>
+          <div id="manualCopyBox" class="manual-copy-box">
+            <label for="manualCopyText" style="font-size:0.74rem;color:var(--text-muted);">Salin kode di bawah secara manual:</label>
+            <textarea id="manualCopyText" rows="3" readonly></textarea>
+          </div>
+
+          <div class="restore-box">
+            <label for="restoreInput" style="font-size:0.78rem;font-weight:600;color:var(--pink-light);">📥 Tempel Cadangan</label>
+            <textarea id="restoreInput" rows="3" placeholder="Tempel kode diawali UTP1:... di sini"></textarea>
+            <button id="btnRestoreBackup" class="btn btn-secondary" type="button">Pulihkan dari kode ini</button>
+            <div id="restoreFeedback" class="backup-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnSettingsCancel" class="btn btn-secondary" type="button">Batal</button>
+        <button id="btnSettingsSave" class="btn btn-primary" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ular_tangga_pasutri_v1';
+      const BACKUP_PREFIX = 'UTP1:';
+
+      const LADDERS = {
+        3: 18,
+        13: 35,
+        40: 59,
+        46: 68,
+        65: 76,
+        77: 96,
+        83: 98
+      };
+
+      const SNAKES = {
+        22: 2,
+        24: 16,
+        47: 29,
+        55: 44,
+        79: 57,
+        86: 74,
+        90: 50,
+        93: 89
+      };
+
+      const CHALLENGE_SQUARES = [
+        2, 6, 7, 8, 10, 15, 16, 18, 21, 23, 26, 29, 31, 35, 38,
+        43, 50, 53, 57, 59, 61, 67, 68, 73, 76, 81, 88, 91, 94, 96, 98
+      ];
+
+      const DEFAULT_CHALLENGES = {
+        2: 'Cium kening pasangan dengan penuh sayang',
+        6: 'Ucapkan "I Love You"',
+        7: '30 detik: bisikkan kata-kata romantis',
+        10: '30 detik: Hot Kiss',
+        31: '2 menit: Hot Kiss',
+        57: '2 menit: Hot Kiss',
+        67: '30 detik: bisikkan kata-kata romantis'
+      };
+
+      const EXAMPLE_CHALLENGES = {
+        8: 'Ceritakan momen saat pertama kali jatuh cinta pada pasangan',
+        15: '1 menit: pijat bahu pasangan',
+        16: 'Sebutkan 3 hal yang paling kamu suka dari pasangan',
+        18: '1 menit: saling berpelukan tanpa bicara',
+        21: '30 detik: peluk pasangan dari belakang',
+        23: 'Gombali pasangan dengan rayuan paling lucu',
+        26: 'Ucapkan terima kasih untuk satu hal yang dilakukan pasangan minggu ini',
+        29: '1 menit: pijat tangan pasangan',
+        35: '2 menit: berdansa pelan berdua, boleh tanpa musik',
+        38: '30 detik: saling tatap mata tanpa tertawa',
+        43: 'Cium pipi kanan dan kiri pasangan',
+        50: '2 menit: pijat punggung pasangan',
+        53: 'Bisikkan satu impian yang ingin kalian wujudkan berdua',
+        59: 'Tulis kata sayang di telapak tangan pasangan dengan jari, pasangan menebak',
+        61: '1 menit: sandarkan kepala di bahu pasangan',
+        68: 'Ajak pasangan kencan: tentukan tanggal dan tempatnya sekarang',
+        73: '30 detik: nyanyikan lagu cinta untuk pasangan',
+        76: '2 menit: pijat kaki pasangan',
+        81: 'Ceritakan kenangan paling lucu kalian berdua',
+        88: '1 menit: berpelukan sambil mendoakan pasangan',
+        91: 'Beri satu pujian tentang penampilan pasangan hari ini',
+        94: '2 menit: cuddling berdua',
+        96: 'Cium tangan pasangan dan ucapkan terima kasih',
+        98: 'Pasangan boleh minta satu permintaan romantis, kamu wajib menurutinya'
+      };
+
+      const SNAKE_PALETTES = [
+        ['#2EC4B6', '#CBF3F0'],
+        ['#FF9F1C', '#FFE66D'],
+        ['#9B5DE5', '#F15BB5'],
+        ['#38B000', '#CCFF33'],
+        ['#00BBF9', '#9BF6FF'],
+        ['#FF595E', '#FFCA3A'],
+        ['#06D6A0', '#FFD166'],
+        ['#E07A5F', '#F2CC8F']
+      ];
+
+      const DICE_PIPS = {
+        1: [4],
+        2: [2, 6],
+        3: [2, 4, 6],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
+
+      function createDefaultChallengesMap() {
+        const map = {};
+        for (const sq of CHALLENGE_SQUARES) {
+          map[sq] = DEFAULT_CHALLENGES[sq] || '';
+        }
+        return map;
+      }
+
+      function createInitialState() {
+        return {
+          names: ['Suami', 'Istri'],
+          rules: {
+            exactHundred: true,
+            rollSixAgain: false
+          },
+          challenges: createDefaultChallengesMap(),
+          positions: [0, 0],
+          currentTurn: 0,
+          lastDice: 1,
+          winner: null,
+          message: 'Selamat bermain! Giliran Suami melempar dadu.'
+        };
+      }
+
+      let state = loadState();
+      let isBusy = false;
+      let pendingTurnAfterChallenge = null;
+
+      // Timer runtime state
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 68;
+      let timerTotalSec = 0;
+      let timerRemainingMs = 0;
+      let timerEndTime = 0;
+      let timerRunning = false;
+      let timerFinished = false;
+      let timerRafId = null;
+      let audioCtx = null;
+
+      // DOM refs
+      const elBoardGrid = document.getElementById('boardGrid');
+      const elBoardSvg = document.getElementById('boardSvg');
+      const elTokens = [document.getElementById('token0'), document.getElementById('token1')];
+      const elMessageBar = document.getElementById('messageBar');
+      const elPlayerCards = [document.getElementById('playerCard0'), document.getElementById('playerCard1')];
+      const elPlayerNames = [document.getElementById('playerName0'), document.getElementById('playerName1')];
+      const elPlayerPos = [document.getElementById('playerPos0'), document.getElementById('playerPos1')];
+      const elTurnBadges = [document.getElementById('turnBadge0'), document.getElementById('turnBadge1')];
+      const elBtnDice = document.getElementById('btnDice');
+      const elDiceFace = document.getElementById('diceFace');
+      const elDiceLabel = document.getElementById('diceLabel');
+      const elDiceSub = document.getElementById('diceSub');
+      const elBtnNewGame = document.getElementById('btnNewGame');
+      const elBtnSettings = document.getElementById('btnSettings');
+
+      // Challenge modal refs
+      const elChallengeModal = document.getElementById('challengeModal');
+      const elChallengeTitle = document.getElementById('challengeTitle');
+      const elChallengeText = document.getElementById('challengeText');
+      const elTimerSection = document.getElementById('timerSection');
+      const elTimerProgress = document.getElementById('timerProgress');
+      const elTimerDisplay = document.getElementById('timerDisplay');
+      const elTimerStatus = document.getElementById('timerStatus');
+      const elBtnTimerToggle = document.getElementById('btnTimerToggle');
+      const elBtnTimerReset = document.getElementById('btnTimerReset');
+      const elBtnChallengeDone = document.getElementById('btnChallengeDone');
+
+      // Winner modal refs
+      const elWinnerModal = document.getElementById('winnerModal');
+      const elWinnerHeading = document.getElementById('winnerHeading');
+      const elWinnerSub = document.getElementById('winnerSub');
+      const elBtnPlayAgain = document.getElementById('btnPlayAgain');
+
+      // Settings modal refs
+      const elSettingsModal = document.getElementById('settingsModal');
+      const elInputName0 = document.getElementById('inputName0');
+      const elInputName1 = document.getElementById('inputName1');
+      const elChkExactHundred = document.getElementById('chkExactHundred');
+      const elChkRollSixAgain = document.getElementById('chkRollSixAgain');
+      const elChallengeInputs = document.getElementById('challengeInputs');
+      const elBtnFillExamples = document.getElementById('btnFillExamples');
+      const elBtnResetDefaults = document.getElementById('btnResetDefaults');
+      const elBtnCopyBackup = document.getElementById('btnCopyBackup');
+      const elCopyFeedback = document.getElementById('copyFeedback');
+      const elManualCopyBox = document.getElementById('manualCopyBox');
+      const elManualCopyText = document.getElementById('manualCopyText');
+      const elRestoreInput = document.getElementById('restoreInput');
+      const elBtnRestoreBackup = document.getElementById('btnRestoreBackup');
+      const elRestoreFeedback = document.getElementById('restoreFeedback');
+      const elBtnSettingsCancel = document.getElementById('btnSettingsCancel');
+      const elBtnSettingsSave = document.getElementById('btnSettingsSave');
+
+      const heartEls = {};
+
+      // === STORAGE ===
+      function loadState() {
+        const fallback = createInitialState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return fallback;
+
+          const names = Array.isArray(parsed.names) && parsed.names.length === 2
+            ? [
+                typeof parsed.names[0] === 'string' && parsed.names[0].trim() ? parsed.names[0].trim().slice(0, 20) : 'Suami',
+                typeof parsed.names[1] === 'string' && parsed.names[1].trim() ? parsed.names[1].trim().slice(0, 20) : 'Istri'
+              ]
+            : fallback.names;
+
+          const rules = {
+            exactHundred: parsed.rules && typeof parsed.rules.exactHundred === 'boolean' ? parsed.rules.exactHundred : true,
+            rollSixAgain: parsed.rules && typeof parsed.rules.rollSixAgain === 'boolean' ? parsed.rules.rollSixAgain : false
+          };
+
+          const challenges = createDefaultChallengesMap();
+          if (parsed.challenges && typeof parsed.challenges === 'object') {
+            for (const sq of CHALLENGE_SQUARES) {
+              if (typeof parsed.challenges[sq] === 'string') {
+                challenges[sq] = parsed.challenges[sq];
+              } else if (typeof parsed.challenges[String(sq)] === 'string') {
+                challenges[sq] = parsed.challenges[String(sq)];
+              }
+            }
+          }
+
+          const positions = Array.isArray(parsed.positions) && parsed.positions.length === 2
+            ? [
+                clampInt(parsed.positions[0], 0, 100),
+                clampInt(parsed.positions[1], 0, 100)
+              ]
+            : [0, 0];
+
+          const currentTurn = parsed.currentTurn === 1 ? 1 : 0;
+          const lastDice = clampInt(parsed.lastDice, 1, 6);
+          const winner = parsed.winner === 0 || parsed.winner === 1 ? parsed.winner : null;
+          const message = typeof parsed.message === 'string' && parsed.message.trim()
+            ? parsed.message
+            : `Giliran ${names[currentTurn]} melempar dadu.`;
+
+          return { names, rules, challenges, positions, currentTurn, lastDice, winner, message };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or private mode errors gracefully
+        }
+      }
+
+      function clampInt(val, min, max) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return min;
+        return Math.max(min, Math.min(max, Math.round(n)));
+      }
+
+      // === BOARD COORDINATES ===
+      function squareToGrid(n) {
+        const rowFromBottom = Math.floor((n - 1) / 10);
+        const row = 9 - rowFromBottom;
+        const posInRow = (n - 1) % 10;
+        const col = rowFromBottom % 2 === 0 ? posInRow : 9 - posInRow;
+        return { row, col };
+      }
+
+      function squareCenterSvg(n) {
+        const { row, col } = squareToGrid(n);
+        return { x: col * 100 + 50, y: row * 100 + 50 };
+      }
+
+      function gridToSquare(row, col) {
+        const rowFromBottom = 9 - row;
+        const posInRow = rowFromBottom % 2 === 0 ? col : 9 - col;
+        return rowFromBottom * 10 + posInRow + 1;
+      }
+
+      // === RENDER BOARD ===
+      function buildBoard() {
+        elBoardGrid.innerHTML = '';
+        const challengeSet = new Set(CHALLENGE_SQUARES);
+
+        for (let row = 0; row < 10; row++) {
+          for (let col = 0; col < 10; col++) {
+            const num = gridToSquare(row, col);
+            const cell = document.createElement('div');
+            const isMagenta = (row + col) % 2 === 1;
+            cell.className = 'cell ' + (isMagenta ? 'cell-magenta' : 'cell-pink');
+            cell.dataset.square = String(num);
+
+            const numEl = document.createElement('span');
+            numEl.className = 'cell-num';
+            numEl.textContent = String(num);
+            cell.appendChild(numEl);
+
+            if (num === 1) {
+              const special = document.createElement('div');
+              special.className = 'cell-special';
+              special.innerHTML = '<span class="cell-start-title">START</span><span class="cell-start-sub">Berdoa 🙏</span>';
+              cell.appendChild(special);
+            } else if (num === 100) {
+              const special = document.createElement('div');
+              special.className = 'cell-special';
+              special.innerHTML = '<span class="cell-winner">WINNER</span>';
+              cell.appendChild(special);
+            }
+
+            if (challengeSet.has(num)) {
+              const heart = document.createElement('span');
+              heart.className = 'cell-heart';
+              heart.setAttribute('aria-label', 'Kotak tantangan');
+              cell.appendChild(heart);
+              heartEls[num] = heart;
+            }
+
+            elBoardGrid.appendChild(cell);
+          }
+        }
+
+        updateChallengeHearts();
+        buildBoardSvg();
+      }
+
+      function updateChallengeHearts() {
+        for (const sq of CHALLENGE_SQUARES) {
+          const el = heartEls[sq];
+          if (!el) continue;
+          const filled = Boolean((state.challenges[sq] || '').trim());
+          el.textContent = filled ? '❤️' : '🤍';
+        }
+      }
+
+      function svgEl(tag, attrs) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        return node;
+      }
+
+      function buildBoardSvg() {
+        elBoardSvg.innerHTML = '';
+
+        const defs = svgEl('defs', {});
+        const filter = svgEl('filter', {
+          id: 'pieceShadow',
+          x: '-20%',
+          y: '-20%',
+          width: '140%',
+          height: '140%'
+        });
+        filter.appendChild(svgEl('feDropShadow', {
+          dx: '0',
+          dy: '3',
+          stdDeviation: '3',
+          'flood-color': '#180510',
+          'flood-opacity': '0.55'
+        }));
+        defs.appendChild(filter);
+        elBoardSvg.appendChild(defs);
+
+        const laddersGroup = svgEl('g', { filter: 'url(#pieceShadow)' });
+        const snakesGroup = svgEl('g', { filter: 'url(#pieceShadow)' });
+
+        // Draw Ladders
+        for (const [fromStr, to] of Object.entries(LADDERS)) {
+          const from = Number(fromStr);
+          const p1 = squareCenterSvg(from);
+          const p2 = squareCenterSvg(to);
+          drawLadder(laddersGroup, p1, p2);
+        }
+
+        // Draw Snakes
+        const snakeEntries = Object.entries(SNAKES);
+        snakeEntries.forEach(([headStr, tail], idx) => {
+          const head = Number(headStr);
+          const pHead = squareCenterSvg(head);
+          const pTail = squareCenterSvg(tail);
+          const palette = SNAKE_PALETTES[idx % SNAKE_PALETTES.length];
+          drawSnake(snakesGroup, pHead, pTail, palette, idx);
+        });
+
+        elBoardSvg.appendChild(laddersGroup);
+        elBoardSvg.appendChild(snakesGroup);
+      }
+
+      function drawLadder(parent, start, end) {
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 1) return;
+
+        const ux = dx / len;
+        const uy = dy / len;
+        // Trim slightly from exact center so square numbers remain legible
+        const trim = 14;
+        const sx = start.x + ux * trim;
+        const sy = start.y + uy * trim;
+        const ex = end.x - ux * trim;
+        const ey = end.y - uy * trim;
+        const effLen = Math.max(20, len - trim * 2);
+
+        const px = -uy;
+        const py = ux;
+        const halfWidth = 14;
+
+        const g = svgEl('g', {});
+
+        // Rungs first so rails overlap cleanly
+        const step = 32;
+        const count = Math.max(2, Math.floor(effLen / step));
+        for (let i = 1; i <= count; i++) {
+          const t = i / (count + 1);
+          const cx = sx + (ex - sx) * t;
+          const cy = sy + (ey - sy) * t;
+          const rx1 = cx - px * halfWidth;
+          const ry1 = cy - py * halfWidth;
+          const rx2 = cx + px * halfWidth;
+          const ry2 = cy + py * halfWidth;
+
+          g.appendChild(svgEl('line', {
+            x1: rx1.toFixed(1), y1: ry1.toFixed(1),
+            x2: rx2.toFixed(1), y2: ry2.toFixed(1),
+            stroke: '#5C3B0B',
+            'stroke-width': 9,
+            'stroke-linecap': 'round'
+          }));
+          g.appendChild(svgEl('line', {
+            x1: rx1.toFixed(1), y1: ry1.toFixed(1),
+            x2: rx2.toFixed(1), y2: ry2.toFixed(1),
+            stroke: '#E9C46A',
+            'stroke-width': 5.5,
+            'stroke-linecap': 'round'
+          }));
+        }
+
+        // Two rails
+        [-halfWidth, halfWidth].forEach((offset) => {
+          const x1 = sx + px * offset;
+          const y1 = sy + py * offset;
+          const x2 = ex + px * offset;
+          const y2 = ey + py * offset;
+
+          g.appendChild(svgEl('line', {
+            x1: x1.toFixed(1), y1: y1.toFixed(1),
+            x2: x2.toFixed(1), y2: y2.toFixed(1),
+            stroke: '#5C3B0B',
+            'stroke-width': 11,
+            'stroke-linecap': 'round'
+          }));
+          g.appendChild(svgEl('line', {
+            x1: x1.toFixed(1), y1: y1.toFixed(1),
+            x2: x2.toFixed(1), y2: y2.toFixed(1),
+            stroke: '#E9C46A',
+            'stroke-width': 7,
+            'stroke-linecap': 'round'
+          }));
+          g.appendChild(svgEl('line', {
+            x1: x1.toFixed(1), y1: y1.toFixed(1),
+            x2: x2.toFixed(1), y2: y2.toFixed(1),
+            stroke: '#FFF0BD',
+            'stroke-width': 2,
+            'stroke-linecap': 'round',
+            opacity: '0.65'
+          }));
+        });
+
+        parent.appendChild(g);
+      }
+
+      function drawSnake(parent, head, tail, palette, idx) {
+        const [colorA, colorB] = palette;
+        const dx = tail.x - head.x;
+        const dy = tail.y - head.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 1) return;
+
+        const ux = dx / len;
+        const uy = dy / len;
+        const px = -uy;
+        const py = ux;
+
+        // Keep snake waves inside board boundaries (especially 90->50 on col 9)
+        const nearRightEdge = head.x > 880 && tail.x > 880;
+        const waves = len > 280 ? 3 : len > 160 ? 2 : 1;
+        const baseAmp = nearRightEdge ? 22 : Math.min(34, Math.max(18, len * 0.14));
+        const sign = idx % 2 === 0 ? 1 : -1;
+
+        const points = [];
+        const samples = waves * 12;
+        for (let i = 0; i <= samples; i++) {
+          const t = i / samples;
+          const env = Math.sin(Math.PI * t);
+          let offset = Math.sin(t * Math.PI * waves * 1.6) * baseAmp * env * sign;
+          if (nearRightEdge) {
+            // Bias slightly inward (left) so curve stays comfortably inside x <= 985
+            offset = -Math.abs(Math.sin(t * Math.PI * waves * 1.4)) * 28 - 4 * env;
+            if (i % 6 > 2) offset += 12 * env;
+          }
+          const x = Math.max(24, Math.min(976, head.x + dx * t + px * offset));
+          const y = Math.max(24, Math.min(976, head.y + dy * t + py * offset));
+          points.push({ x, y });
+        }
+
+        let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        for (let i = 1; i < points.length - 1; i++) {
+          const mx = (points[i].x + points[i + 1].x) / 2;
+          const my = (points[i].y + points[i + 1].y) / 2;
+          d += ` Q ${points[i].x.toFixed(1)} ${points[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+        }
+        const last = points[points.length - 1];
+        d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+
+        const g = svgEl('g', {});
+
+        // Dark outline for high contrast on both magenta and pink cells
+        g.appendChild(svgEl('path', {
+          d,
+          fill: 'none',
+          stroke: '#240B19',
+          'stroke-width': 21,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          opacity: '0.78'
+        }));
+
+        // Main body color A
+        g.appendChild(svgEl('path', {
+          d,
+          fill: 'none',
+          stroke: colorA,
+          'stroke-width': 15.5,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        }));
+
+        // Striped bands color B
+        g.appendChild(svgEl('path', {
+          d,
+          fill: 'none',
+          stroke: colorB,
+          'stroke-width': 12.5,
+          'stroke-dasharray': '12 16',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        }));
+
+        // Pointed tail tip
+        const prevTail = points[points.length - 2];
+        const tailAngle = Math.atan2(last.y - prevTail.y, last.x - prevTail.x) * (180 / Math.PI);
+        const tailTip = svgEl('polygon', {
+          points: '0,-6 14,0 0,6',
+          fill: colorA,
+          stroke: '#240B19',
+          'stroke-width': 2,
+          transform: `translate(${last.x.toFixed(1)}, ${last.y.toFixed(1)}) rotate(${tailAngle.toFixed(1)})`
+        });
+        g.appendChild(tailTip);
+
+        // Snake head at start (larger square)
+        const nextHead = points[1];
+        // Head faces opposite to body direction (outward/forward)
+        const headAngle = Math.atan2(head.y - nextHead.y, head.x - nextHead.x) * (180 / Math.PI);
+        const headGroup = svgEl('g', {
+          transform: `translate(${head.x.toFixed(1)}, ${head.y.toFixed(1)}) rotate(${headAngle.toFixed(1)})`
+        });
+
+        // Forked red tongue
+        headGroup.appendChild(svgEl('path', {
+          d: 'M 14 0 L 24 0 M 24 0 L 29 -4 M 24 0 L 29 4',
+          fill: 'none',
+          stroke: '#FF3B6B',
+          'stroke-width': 2.5,
+          'stroke-linecap': 'round'
+        }));
+
+        // Head oval
+        headGroup.appendChild(svgEl('ellipse', {
+          cx: 2,
+          cy: 0,
+          rx: 15,
+          ry: 12,
+          fill: colorA,
+          stroke: '#240B19',
+          'stroke-width': 2.6
+        }));
+
+        // Accent stripe on head
+        headGroup.appendChild(svgEl('ellipse', {
+          cx: -2,
+          cy: 0,
+          rx: 6,
+          ry: 5,
+          fill: colorB,
+          opacity: '0.75'
+        }));
+
+        // Eyes (white sclera + dark pupils)
+        [-5.2, 5.2].forEach((ey) => {
+          headGroup.appendChild(svgEl('circle', {
+            cx: 6.5,
+            cy: ey,
+            r: 3.7,
+            fill: '#FFFFFF',
+            stroke: '#240B19',
+            'stroke-width': 1.2
+          }));
+          headGroup.appendChild(svgEl('circle', {
+            cx: 7.7,
+            cy: ey,
+            r: 1.8,
+            fill: '#1A0712'
+          }));
+        });
+
+        g.appendChild(headGroup);
+        parent.appendChild(g);
+      }
+
+      // === RENDER TOKENS & UI ===
+      function getTokenCoords(playerIdx) {
+        const pos = state.positions[playerIdx];
+        if (pos <= 0) {
+          // Outside board in start dock directly beneath square 1
+          return {
+            left: playerIdx === 0 ? 5.2 : 11.4,
+            top: 104.2
+          };
+        }
+        const { row, col } = squareToGrid(pos);
+        let left = col * 10 + 5;
+        let top = row * 10 + 5;
+
+        if (state.positions[0] === state.positions[1]) {
+          // Offset slightly so both tokens are clearly visible
+          if (playerIdx === 0) {
+            left -= 2.1;
+            top += 1.5;
+          } else {
+            left += 2.1;
+            top -= 1.5;
+          }
+        }
+        return { left, top };
+      }
+
+      function renderTokens(slidingPlayerIdx = -1) {
+        for (let i = 0; i < 2; i++) {
+          const el = elTokens[i];
+          const coords = getTokenCoords(i);
+          el.classList.toggle('sliding', i === slidingPlayerIdx);
+          el.classList.toggle('active-turn', state.winner === null && state.currentTurn === i);
+          el.style.left = coords.left + '%';
+          el.style.top = coords.top + '%';
+          const initial = (state.names[i] || String(i + 1)).trim().charAt(0).toUpperCase() || String(i + 1);
+          el.textContent = initial;
+        }
+      }
+
+      function renderDiceFace(value) {
+        const pips = elDiceFace.querySelectorAll('.pip');
+        const active = new Set(DICE_PIPS[value] || DICE_PIPS[1]);
+        pips.forEach((pip, idx) => {
+          pip.classList.toggle('on', active.has(idx));
+        });
+      }
+
+      function renderUI() {
+        for (let i = 0; i < 2; i++) {
+          elPlayerNames[i].textContent = state.names[i];
+          elPlayerPos[i].textContent = state.positions[i] === 0 ? 'Belum mulai' : `Kotak ${state.positions[i]}`;
+          const isTurn = state.winner === null && state.currentTurn === i;
+          elPlayerCards[i].classList.toggle('active', isTurn);
+          elTurnBadges[i].style.visibility = isTurn ? 'visible' : 'hidden';
+        }
+
+        elMessageBar.textContent = state.message;
+        renderDiceFace(state.lastDice || 1);
+        renderTokens();
+        updateChallengeHearts();
+
+        if (state.winner !== null) {
+          elDiceLabel.textContent = 'Permainan Selesai';
+          elDiceSub.textContent = `🏆 ${state.names[state.winner]} Menang!`;
+          elBtnDice.disabled = true;
+        } else {
+          elDiceLabel.textContent = 'Lempar Dadu';
+          elDiceSub.textContent = `Giliran ${state.names[state.currentTurn]}`;
+          elBtnDice.disabled = isBusy;
+        }
+
+        elBtnNewGame.disabled = isBusy;
+        elBtnSettings.disabled = isBusy;
+      }
+
+      function setMessage(msg) {
+        state.message = msg;
+        elMessageBar.textContent = msg;
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      // === GAMEPLAY ===
+      async function onRollDice() {
+        if (isBusy || state.winner !== null) return;
+        isBusy = true;
+        renderUI();
+
+        const pIdx = state.currentTurn;
+        const pName = state.names[pIdx];
+
+        elDiceFace.classList.add('shaking');
+        setMessage(`🎲 ${pName} mengocok dadu...`);
+
+        // Quick rolling preview
+        for (let i = 0; i < 6; i++) {
+          renderDiceFace(Math.floor(Math.random() * 6) + 1);
+          await sleep(65);
+        }
+
+        const roll = Math.floor(Math.random() * 6) + 1;
+        state.lastDice = roll;
+        elDiceFace.classList.remove('shaking');
+        renderDiceFace(roll);
+
+        const startPos = state.positions[pIdx];
+        const targetRaw = startPos + roll;
+
+        // Check overflow > 100
+        if (targetRaw > 100 && !state.rules.exactHundred) {
+          setMessage(`🎲 ${pName} dapat ${roll}. Melewati 100, bidak diam di Kotak ${startPos}.`);
+          saveState();
+          await sleep(450);
+          finishTurn(pIdx, roll);
+          return;
+        }
+
+        // Build step-by-step path
+        const steps = [];
+        if (targetRaw <= 100) {
+          for (let s = startPos + 1; s <= targetRaw; s++) {
+            steps.push(s);
+          }
+        } else {
+          // Exact 100 bounce-back rule
+          for (let s = startPos + 1; s <= 100; s++) {
+            steps.push(s);
+          }
+          const overflow = targetRaw - 100;
+          for (let s = 99; s >= 100 - overflow; s--) {
+            steps.push(s);
+          }
+        }
+
+        if (targetRaw > 100) {
+          const bounceFinal = steps[steps.length - 1];
+          setMessage(`🎲 ${pName} dapat ${roll}! Lewat 100, memantul ke Kotak ${bounceFinal}.`);
+        } else {
+          setMessage(`🎲 ${pName} dapat ${roll}! Melangkah ke Kotak ${targetRaw}.`);
+        }
+
+        // Animate step by step
+        for (const stepPos of steps) {
+          state.positions[pIdx] = stepPos;
+          elPlayerPos[pIdx].textContent = `Kotak ${stepPos}`;
+          elTokens[pIdx].classList.add('hop');
+          renderTokens();
+          await sleep(110);
+          elTokens[pIdx].classList.remove('hop');
+          await sleep(105);
+        }
+
+        let currentPos = state.positions[pIdx];
+
+        // Check Ladder or Snake
+        if (LADDERS[currentPos]) {
+          const dest = LADDERS[currentPos];
+          setMessage(`🪜 Naik tangga! ${currentPos} → ${dest}`);
+          await sleep(260);
+          state.positions[pIdx] = dest;
+          elPlayerPos[pIdx].textContent = `Kotak ${dest}`;
+          renderTokens(pIdx);
+          await sleep(680);
+          currentPos = dest;
+        } else if (SNAKES[currentPos]) {
+          const dest = SNAKES[currentPos];
+          setMessage(`🐍 Kena ular! ${currentPos} → ${dest}`);
+          await sleep(260);
+          state.positions[pIdx] = dest;
+          elPlayerPos[pIdx].textContent = `Kotak ${dest}`;
+          renderTokens(pIdx);
+          await sleep(680);
+          currentPos = dest;
+        }
+
+        saveState();
+
+        // Check Win
+        if (currentPos === 100) {
+          state.winner = pIdx;
+          setMessage(`🏆 ${pName} Menang! Tepat di Kotak 100!`);
+          isBusy = false;
+          saveState();
+          renderUI();
+          openWinnerModal(pName);
+          return;
+        }
+
+        // Check Challenge Square (only if filled)
+        const challengeText = (state.challenges[currentPos] || '').trim();
+        if (CHALLENGE_SQUARES.includes(currentPos) && challengeText) {
+          pendingTurnAfterChallenge = { pIdx, roll };
+          saveState();
+          openChallengeModal(currentPos, pName, challengeText);
+          return;
+        }
+
+        finishTurn(pIdx, roll);
+      }
+
+      function finishTurn(pIdx, roll) {
+        if (state.rules.rollSixAgain && roll === 6 && state.winner === null) {
+          state.currentTurn = pIdx;
+          setMessage(`🎲 Dadu 6! ${state.names[pIdx]} dapat lempar lagi!`);
+        } else {
+          state.currentTurn = pIdx === 0 ? 1 : 0;
+          if (!state.message.includes('Naik tangga') && !state.message.includes('Kena ular') && !state.message.includes('diam')) {
+            setMessage(`Giliran ${state.names[state.currentTurn]} melempar dadu.`);
+          }
+        }
+        isBusy = false;
+        saveState();
+        renderUI();
+      }
+
+      function resetNewGame() {
+        if (isBusy) return;
+        stopTimer();
+        closeChallengeModal();
+        closeWinnerModal();
+        state.positions = [0, 0];
+        state.currentTurn = 0;
+        state.winner = null;
+        state.lastDice = 1;
+        state.message = `Permainan baru dimulai! Giliran ${state.names[0]} melempar dadu.`;
+        saveState();
+        renderUI();
+      }
+
+      // === DURATION PARSER & TIMER ===
+      function parseDurationSeconds(text) {
+        if (!text || typeof text !== 'string') return null;
+        const regex = /\b(\d+(?:[.,]\d+)?)\s*(jam|menit|mnt|detik|dtk)\b/gi;
+        let total = 0;
+        let matched = false;
+        let m;
+        while ((m = regex.exec(text)) !== null) {
+          const num = parseFloat(m[1].replace(',', '.'));
+          if (!Number.isFinite(num) || num <= 0) continue;
+          const unit = m[2].toLowerCase();
+          matched = true;
+          if (unit === 'jam') total += num * 3600;
+          else if (unit === 'menit' || unit === 'mnt') total += num * 60;
+          else if (unit === 'detik' || unit === 'dtk') total += num;
+        }
+        const rounded = Math.round(total);
+        return matched && rounded > 0 ? rounded : null;
+      }
+
+      function formatTimer(totalSeconds) {
+        const sec = Math.max(0, Math.ceil(totalSeconds));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function ensureAudioContext() {
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return null;
+          if (!audioCtx) {
+            audioCtx = new AudioCtor();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playTripleBeep() {
+        try {
+          const ctx = ensureAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const freqs = [880, 880, 1175];
+          freqs.forEach((freq, idx) => {
+            const start = now + idx * 0.24;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(0.28, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.17);
+          });
+        } catch (err) {
+          // Ignore audio errors
+        }
+      }
+
+      function triggerVibrate() {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate([200, 120, 200, 120, 300]);
+          }
+        } catch (err) {
+          // Ignore vibration errors
+        }
+      }
+
+      function updateTimerVisual() {
+        const totalMs = timerTotalSec * 1000;
+        const frac = totalMs > 0 ? Math.max(0, Math.min(1, timerRemainingMs / totalMs)) : 0;
+        elTimerProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+        elTimerProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - frac));
+        elTimerDisplay.textContent = formatTimer(timerRemainingMs / 1000);
+        elTimerProgress.classList.toggle('finished', timerFinished);
+      }
+
+      function stopTimer() {
+        timerRunning = false;
+        if (timerRafId !== null) {
+          cancelAnimationFrame(timerRafId);
+          timerRafId = null;
+        }
+      }
+
+      function resetTimerState() {
+        stopTimer();
+        timerFinished = false;
+        timerRemainingMs = timerTotalSec * 1000;
+        elTimerStatus.textContent = '';
+        elTimerStatus.classList.remove('done');
+        elBtnTimerToggle.textContent = '▶ Mulai';
+        elBtnTimerToggle.disabled = false;
+        elBtnChallengeDone.textContent = 'Lewati timer, lanjut';
+        elBtnChallengeDone.className = 'btn btn-secondary';
+        updateTimerVisual();
+      }
+
+      function tickTimer() {
+        if (!timerRunning) return;
+        const remaining = timerEndTime - performance.now();
+        if (remaining <= 0) {
+          timerRemainingMs = 0;
+          timerRunning = false;
+          timerFinished = true;
+          timerRafId = null;
+          updateTimerVisual();
+          elTimerStatus.textContent = 'Waktu habis!';
+          elTimerStatus.classList.add('done');
+          elBtnTimerToggle.textContent = '▶ Mulai';
+          elBtnTimerToggle.disabled = true;
+          elBtnChallengeDone.textContent = 'Tantangan selesai, lanjut';
+          elBtnChallengeDone.className = 'btn btn-primary';
+          playTripleBeep();
+          triggerVibrate();
+          return;
+        }
+        timerRemainingMs = remaining;
+        updateTimerVisual();
+        timerRafId = requestAnimationFrame(tickTimer);
+      }
+
+      function onTimerToggle() {
+        if (timerFinished) return;
+        // Initialize / unlock Web Audio upon pressing Mulai
+        ensureAudioContext();
+
+        if (!timerRunning) {
+          timerRunning = true;
+          timerEndTime = performance.now() + timerRemainingMs;
+          elBtnTimerToggle.textContent = '⏸ Jeda';
+          elTimerStatus.textContent = 'Berjalan...';
+          elTimerStatus.classList.remove('done');
+          timerRafId = requestAnimationFrame(tickTimer);
+        } else {
+          timerRemainingMs = Math.max(0, timerEndTime - performance.now());
+          stopTimer();
+          elBtnTimerToggle.textContent = '▶ Lanjutkan';
+          elTimerStatus.textContent = 'Dijeda';
+          updateTimerVisual();
+        }
+      }
+
+      function openChallengeModal(square, playerName, text) {
+        elChallengeTitle.textContent = `Kotak ${square} · ${playerName}`;
+        elChallengeText.textContent = text;
+
+        const durationSec = parseDurationSeconds(text);
+        stopTimer();
+        if (durationSec !== null) {
+          timerTotalSec = durationSec;
+          elTimerSection.style.display = 'flex';
+          resetTimerState();
+        } else {
+          timerTotalSec = 0;
+          elTimerSection.style.display = 'none';
+          elBtnChallengeDone.textContent = 'Selesai, lanjut';
+          elBtnChallengeDone.className = 'btn btn-primary';
+        }
+
+        elChallengeModal.classList.add('open');
+      }
+
+      function closeChallengeModal() {
+        stopTimer();
+        elChallengeModal.classList.remove('open');
+      }
+
+      function onChallengeDone() {
+        closeChallengeModal();
+        const pending = pendingTurnAfterChallenge;
+        pendingTurnAfterChallenge = null;
+        if (pending) {
+          finishTurn(pending.pIdx, pending.roll);
+        } else {
+          isBusy = false;
+          renderUI();
+        }
+      }
+
+      // === WINNER MODAL ===
+      function openWinnerModal(winnerName) {
+        elWinnerHeading.textContent = `🏆 ${winnerName} Menang!`;
+        elWinnerSub.textContent = `Selamat untuk ${winnerName}! Tepat mendarat di kotak 100.`;
+        elWinnerModal.classList.add('open');
+      }
+
+      function closeWinnerModal() {
+        elWinnerModal.classList.remove('open');
+      }
+
+      // === SETTINGS MODAL & BACKUP ===
+      function buildSettingsChallengeList(challengesMap) {
+        elChallengeInputs.innerHTML = '';
+        for (const sq of CHALLENGE_SQUARES) {
+          const item = document.createElement('div');
+          item.className = 'challenge-item';
+
+          const head = document.createElement('div');
+          head.className = 'challenge-item-head';
+          const lbl = document.createElement('label');
+          lbl.setAttribute('for', `chInput_${sq}`);
+          lbl.textContent = `Kotak ${sq}`;
+          const badge = document.createElement('span');
+          badge.className = 'challenge-item-badge';
+          badge.id = `chBadge_${sq}`;
+          const val = challengesMap[sq] || '';
+          badge.textContent = val.trim() ? '❤️ Terisi' : '🤍 Kosong';
+
+          head.appendChild(lbl);
+          head.appendChild(badge);
+
+          const ta = document.createElement('textarea');
+          ta.id = `chInput_${sq}`;
+          ta.rows = 2;
+          ta.dataset.square = String(sq);
+          ta.value = val;
+
+          const exampleText = EXAMPLE_CHALLENGES[sq] || DEFAULT_CHALLENGES[sq] || '';
+          if (exampleText) {
+            ta.placeholder = `Contoh: ${exampleText}`;
+          }
+
+          ta.addEventListener('input', () => {
+            badge.textContent = ta.value.trim() ? '❤️ Terisi' : '🤍 Kosong';
+          });
+
+          item.appendChild(head);
+          item.appendChild(ta);
+          elChallengeInputs.appendChild(item);
+        }
+      }
+
+      function readSettingsForm() {
+        const name0 = elInputName0.value.trim().slice(0, 20) || 'Suami';
+        const name1 = elInputName1.value.trim().slice(0, 20) || 'Istri';
+        const rules = {
+          exactHundred: Boolean(elChkExactHundred.checked),
+          rollSixAgain: Boolean(elChkRollSixAgain.checked)
+        };
+        const challenges = {};
+        for (const sq of CHALLENGE_SQUARES) {
+          const ta = document.getElementById(`chInput_${sq}`);
+          challenges[sq] = ta ? ta.value.trim() : '';
+        }
+        return { names: [name0, name1], rules, challenges };
+      }
+
+      function openSettingsModal() {
+        if (isBusy) return;
+        elInputName0.value = state.names[0];
+        elInputName1.value = state.names[1];
+        elChkExactHundred.checked = state.rules.exactHundred;
+        elChkRollSixAgain.checked = state.rules.rollSixAgain;
+        buildSettingsChallengeList(state.challenges);
+
+        // Reset backup helper UI
+        hideFeedback(elCopyFeedback);
+        hideFeedback(elRestoreFeedback);
+        elManualCopyBox.classList.remove('show');
+        elManualCopyText.value = '';
+        elRestoreInput.value = '';
+
+        elSettingsModal.classList.add('open');
+      }
+
+      function closeSettingsModal() {
+        elSettingsModal.classList.remove('open');
+      }
+
+      function onFillExamples() {
+        for (const sq of CHALLENGE_SQUARES) {
+          const ta = document.getElementById(`chInput_${sq}`);
+          const badge = document.getElementById(`chBadge_${sq}`);
+          if (!ta) continue;
+          if (!ta.value.trim()) {
+            const fill = EXAMPLE_CHALLENGES[sq] || DEFAULT_CHALLENGES[sq] || '';
+            ta.value = fill;
+            if (badge) badge.textContent = ta.value.trim() ? '❤️ Terisi' : '🤍 Kosong';
+          }
+        }
+      }
+
+      function onResetDefaults() {
+        for (const sq of CHALLENGE_SQUARES) {
+          const ta = document.getElementById(`chInput_${sq}`);
+          const badge = document.getElementById(`chBadge_${sq}`);
+          if (!ta) continue;
+          ta.value = DEFAULT_CHALLENGES[sq] || '';
+          if (badge) badge.textContent = ta.value.trim() ? '❤️ Terisi' : '🤍 Kosong';
+        }
+      }
+
+      function encodeBackupCode(data) {
+        return BACKUP_PREFIX + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+      }
+
+      function decodeBackupCode(teks) {
+        const bersih = String(teks || '').replace(/\s+/g, '');
+        const m = bersih.match(/UTP1:([A-Za-z0-9+/=]+)/);
+        if (!m || !m[1]) {
+          throw new Error('Format kode tidak valid');
+        }
+        const data = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          throw new Error('Data cadangan bukan objek');
+        }
+        return data;
+      }
+
+      function showFeedback(el, type, msg) {
+        el.textContent = msg;
+        el.className = `backup-feedback show ${type}`;
+      }
+
+      function hideFeedback(el) {
+        el.textContent = '';
+        el.className = 'backup-feedback';
+      }
+
+      async function onCopyBackup() {
+        const formData = readSettingsForm();
+        const tasks = {};
+        for (const sq of CHALLENGE_SQUARES) {
+          const txt = (formData.challenges[sq] || '').trim();
+          if (txt) {
+            tasks[String(sq)] = txt;
+          }
+        }
+        const payload = {
+          v: 1,
+          tasks,
+          names: formData.names,
+          bounce: formData.rules.exactHundred,
+          six: formData.rules.rollSixAgain
+        };
+        const code = encodeBackupCode(payload);
+
+        let copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(code);
+            copied = true;
+          }
+        } catch (err) {
+          copied = false;
+        }
+
+        if (!copied) {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.focus();
+            temp.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(temp);
+          } catch (err) {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          elManualCopyBox.classList.remove('show');
+          showFeedback(elCopyFeedback, 'ok', '✅ Kode cadangan berhasil disalin ke clipboard! Simpan di catatan atau chat.');
+        } else {
+          elManualCopyText.value = code;
+          elManualCopyBox.classList.add('show');
+          elManualCopyText.focus();
+          elManualCopyText.select();
+          showFeedback(elCopyFeedback, 'err', '⚠️ Gagal menyalin otomatis. Silakan salin kode di kotak bawah secara manual.');
+        }
+      }
+
+      function onRestoreBackup() {
+        const raw = elRestoreInput.value;
+        try {
+          const data = decodeBackupCode(raw);
+
+          const taskMap = (data.tasks && typeof data.tasks === 'object' && !Array.isArray(data.tasks))
+            ? data.tasks
+            : ((data.challenges && typeof data.challenges === 'object' && !Array.isArray(data.challenges))
+              ? data.challenges
+              : null);
+
+          if (!taskMap) {
+            throw new Error('Struktur cadangan tidak lengkap');
+          }
+
+          if (Array.isArray(data.names) && data.names.length >= 2) {
+            elInputName0.value = typeof data.names[0] === 'string' && data.names[0].trim() ? data.names[0].trim().slice(0, 20) : 'Suami';
+            elInputName1.value = typeof data.names[1] === 'string' && data.names[1].trim() ? data.names[1].trim().slice(0, 20) : 'Istri';
+          }
+
+          if (typeof data.bounce === 'boolean') {
+            elChkExactHundred.checked = data.bounce;
+          } else if (data.rules && typeof data.rules.exactHundred === 'boolean') {
+            elChkExactHundred.checked = data.rules.exactHundred;
+          }
+
+          if (typeof data.six === 'boolean') {
+            elChkRollSixAgain.checked = data.six;
+          } else if (data.rules && typeof data.rules.rollSixAgain === 'boolean') {
+            elChkRollSixAgain.checked = data.rules.rollSixAgain;
+          }
+
+          for (const sq of CHALLENGE_SQUARES) {
+            const ta = document.getElementById(`chInput_${sq}`);
+            const badge = document.getElementById(`chBadge_${sq}`);
+            if (!ta) continue;
+            const keyStr = String(sq);
+            const restoredVal = typeof taskMap[keyStr] === 'string'
+              ? taskMap[keyStr]
+              : (typeof taskMap[sq] === 'string' ? taskMap[sq] : '');
+            ta.value = restoredVal;
+            if (badge) badge.textContent = restoredVal.trim() ? '❤️ Terisi' : '🤍 Kosong';
+          }
+
+          showFeedback(elRestoreFeedback, 'ok', 'Cadangan dimuat. Tekan Simpan untuk menyimpannya.');
+        } catch (err) {
+          showFeedback(elRestoreFeedback, 'err', 'Kode tidak valid. Pastikan kode disalin utuh, diawali UTP1:');
+        }
+      }
+
+      function onSaveSettings() {
+        const formData = readSettingsForm();
+        state.names = formData.names;
+        state.rules = formData.rules;
+        state.challenges = formData.challenges;
+        if (state.winner === null && state.positions[0] === 0 && state.positions[1] === 0) {
+          state.message = `Pengaturan tersimpan! Giliran ${state.names[state.currentTurn]} melempar dadu.`;
+        } else {
+          state.message = 'Pengaturan berhasil disimpan.';
+        }
+        saveState();
+        closeSettingsModal();
+        renderUI();
+      }
+
+      // === EVENT BINDINGS ===
+      elBtnDice.addEventListener('click', onRollDice);
+      elBtnNewGame.addEventListener('click', resetNewGame);
+      elBtnSettings.addEventListener('click', openSettingsModal);
+
+      elBtnTimerToggle.addEventListener('click', onTimerToggle);
+      elBtnTimerReset.addEventListener('click', resetTimerState);
+      elBtnChallengeDone.addEventListener('click', onChallengeDone);
+
+      elBtnPlayAgain.addEventListener('click', resetNewGame);
+
+      elBtnFillExamples.addEventListener('click', onFillExamples);
+      elBtnResetDefaults.addEventListener('click', onResetDefaults);
+      elBtnCopyBackup.addEventListener('click', onCopyBackup);
+      elBtnRestoreBackup.addEventListener('click', onRestoreBackup);
+      elBtnSettingsCancel.addEventListener('click', closeSettingsModal);
+      elBtnSettingsSave.addEventListener('click', onSaveSettings);
+
+      // Expose a minimal debug hook only if needed? No need to pollute globals.
+      // Initialize
+      buildBoard();
+      renderUI();
+      if (state.winner !== null) {
+        openWinnerModal(state.names[state.winner]);
+      }
+    })();
+  </script>
+</body>
+</html>
